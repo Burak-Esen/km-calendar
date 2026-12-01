@@ -1,5 +1,8 @@
 import { app } from "./app.ts";
 import configs from "./config/config.ts";
+import { connectDatabase } from "./config/database.ts";
 
-app.listen(configs.port, () => console.log("Application is running on http://localhost:3000"));
+connectDatabase().catch(error => console.log(error));
+
+app.listen(configs.port, () => console.log("Application is running on " + configs.corsOrigin + ":" + configs.port));
 

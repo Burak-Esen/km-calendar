@@ -1,16 +1,17 @@
-import express, { type Express, type Request, type Response } from 'express';
+import express from "express";
 import cors from "cors";
 import rateLimit from "express-rate-limit";
 
-import { errorHandler } from './middlewares/errorHandler.ts';
+import { errorMiddleware } from "./shared/error-middleware.ts";
 import configs from "./config/config.ts";
+import apiRouter from "./routes.ts";
 
-export const app: Express = express();
+export const app = express();
 
 app.disable("x-powered-by");
 
 app.use(cors({ origin: configs.corsOrigin }));
-app.use(express.json({ limit: "100kb" }));
+app.use(express.json({ limit: "1mb" }));
 
 app.use(express.urlencoded({
   extended: true,
@@ -19,15 +20,13 @@ app.use(express.urlencoded({
 
 app.use("/api", rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 100
+  limit: 200,
+  legacyHeaders: false
 }));
 
 
-// Routes
-app.get('/', (req: Request, res: Response) => {
-  res.json({ message: 'Hello World...' });
-});
+app.get("/health", (_req, res) => res.json({ STATUS: "OK" }));
+app.use("/api", apiRouter);
+app.use((_req, res) => res.status(404).json({ error: "Path not found" }));
 
-app.use(errorHandler);
-
-
+app.use(errorMiddleware);

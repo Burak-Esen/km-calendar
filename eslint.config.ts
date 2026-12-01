@@ -9,7 +9,20 @@ export default defineConfig([
     plugins: { js }, extends: ["js/recommended"],
     languageOptions: { globals: globals.browser },
     rules: {
-      semi: ["error", "always"]
+      semi: ["error", "always"],
+      quotes: ["error", "double"],
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          "args": "all",
+          "argsIgnorePattern": "^_",
+          "caughtErrors": "all",
+          "caughtErrorsIgnorePattern": "^_",
+          "destructuredArrayIgnorePattern": "^_",
+          "varsIgnorePattern": "^_",
+          "ignoreRestSiblings": true
+        }
+      ]
     }
   },
   tseslint.configs.recommended,
