@@ -7,7 +7,7 @@ const roomInput = z.object({
 });
 export const createRoomSchema = z.object({ body: roomInput });
 export const updateRoomSchema = z.object({
-  params: z.object({ roomId: z.string().regex(/^[a-f\\d]{24}$/i) }),
+  params: z.object({ roomId: z.string().regex(/^[a-f\d]{24}$/i) }),
   body: roomInput.partial().refine(v => Object.keys(v).length > 0, "At least one field is required")
 });
-export const roomIdSchema = z.object({ params: z.object({ roomId: z.string().regex(/^[a-f\\d]{24}$/i) }) });
+export const roomIdSchema = z.object({ params: z.object({ roomId: z.string().regex(/^[a-f\d]{24}$/i) }) });

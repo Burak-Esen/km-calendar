@@ -9,4 +9,4 @@ const roomSchema = new Schema({
   scheduleVersion: { type: Number, default: 0, select: false }
 }, { timestamps: true });
 
-export const RoomModel = model("Room", roomSchema);
+export const RoomModel = model("room", roomSchema);
